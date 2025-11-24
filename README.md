@@ -111,7 +111,11 @@ These are included to support interactive installations, VJing setups, and other
 The Raymarcher is implemented as a shader that is then applied to a FullScreenPassRendererFeature on the URP. This can be edited in the inspector by opening the `Render Pipeline Asset_Renderer.asset`.
 It includes creating the geometry (two triangles for a quad), camera tracking, rendering, SDF, etc.
 
-All shaders and materials related to the raymarcher are located in `Asssets/Materials/Raymarching` .
+All shaders and materials related to the raymarcher are located in `Asssets/My Assets/Materials/Raymarching` .
+
+The currently applied shader `RaymarchingBlob.shader` is based on my shadertoy: 
+
+https://www.shadertoy.com/view/43VcD3
 
 **Note:** currently the is setup to react to OSC audio input streamed to the headset on the `/audio/hits/bass` adress (as output by synesthesia.live softaware).
 So to make it work you'd either have to stream this manually to the headsets IP (see the OSC setup section) or change that part to the provided audio-reactive system (see: AudioBeatController.cs section). It should be as simple, as changing the respective uniform in the raymarching shader. 
