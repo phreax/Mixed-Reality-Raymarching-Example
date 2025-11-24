@@ -18,8 +18,6 @@ It is based on my [Cyberdelic\ Hackathon Unity OpenXR Boilerplate](https://githu
 - **Audio Reactivity System** — Real-time spectrum analysis and beat-driven animation for immersive audiovisual experiences.  
 - **Lightweight Libraries** — Includes Kijiro’s Minis, OSCJack, and KlakNDI for real-time media and networked performance setups.
 
-This boilerplate is ideal for **hackathons**, **creative coding**, and **interactive media prototypes** where portability, simplicity, and expressive control are important.
-
 ---
 
 ## Getting Started
@@ -89,6 +87,13 @@ If the headset has its own runtime (like **VIVE Console** or **Varjo Base**), ma
 
 ---
 
+### 6. Build and Run
+
+1. Open the Scene `Scenes/4D Blob.unity` (if not already active)
+2. In your **Build Profiles** make sure to only have this scene selected.
+3. Connect your headset and allow _filetransfer_ and _ADB debugging_
+3. Choose "Build and Run"
+
 ## Included Libraries
 
 The following lightweight, production-proven libraries are preinstalled:
@@ -111,6 +116,70 @@ All shaders and materials related to the raymarcher are located in `Asssets/Mate
 **Note:** currently the is setup to react to OSC audio input streamed to the headset on the `/audio/hits/bass` adress (as output by synesthesia.live softaware).
 So to make it work you'd either have to stream this manually to the headsets IP (see the OSC setup section) or change that part to the provided audio-reactive system (see: AudioBeatController.cs section). It should be as simple, as changing the respective uniform in the raymarching shader. 
 
+
+## OSC / OSCJack Integration Guide
+
+### Repository
+[OSCJack by Keijiro Takahashi](https://github.com/keijiro/OscJack)
+
+---
+
+### Setup (Headset ↔ Computer)
+1. Install OSCJack in your Unity project (via Git URL or package import).  
+2. Have [ADB](https://developer.android.com/tools/adb) installed on your computer for debugging.  
+3. Ensure both your computer and headset are on the same Wi-Fi network.  
+4. Get the headset’s IP address:  
+   ```bash
+   adb shell
+   ifconfig
+   ```
+   Look for the IP of the `wlan0` interface (e.g., `192.168.1.42`).
+
+---
+
+### Sending OSC from Computer → Headset
+1. In your OSC-sending app (e.g., Synesthesia, TouchDesigner, etc.):  
+   - Output Address → headset’s IP (e.g., `192.168.1.42`)  
+   - Output Port → `7000`  
+2. In Unity (on the headset):  
+   - Create an **OscConnection** asset (via *Assets → Create → OSCJack → Connection*).  
+   - Set the **Port** to the same number (e.g., `7000`).  
+3. Build and run the Unity app on the headset.  
+   OSC messages sent to that IP/port will now arrive.
+
+---
+
+### Sending OSC from Headset → Computer
+1. In the **OscConnection** asset on the headset, set:  
+   - Remote Host → your computer’s IP (e.g., `192.168.1.10`)  
+   - Remote Port → e.g., `7000`  
+2. Run an OSC receiver on your computer (e.g., TouchDesigner, Max/MSP, or `netcat`) to confirm messages arrive.
+
+---
+
+### Testing Network Connection
+1. Connect to the headset:
+   ```bash
+   adb shell
+   ```
+2. Check connectivity both ways:
+   ```bash
+   ping <computer_ip>
+   # and from your computer:
+   ping <headset_ip>
+   ```
+
+3. To check OSC packets arriving on the headset:
+   ```bash
+   while true; do
+     nc -u -l -p 7000
+   done
+   ```
+   This listens for incoming UDP (OSC) packets on port 7000.
+
+---
+
+If both devices can ping each other and the correct IP/port settings are used, OSC communication should work seamlessly between your computer and headset.
 
 ## Audio Reactivity System
 
@@ -208,8 +277,8 @@ This setup works in Play Mode, Quest Link, and standalone builds.
 
 ## Testing the Project
 
-1. Connect your headset (Quest, Pico, or PCVR).  
-2. In Unity, open one of the **Samples** scenes.  
+1. Connect your headset
+2. In Unity, open the (
 3. Enter **Play Mode**.  
 4. Move your hands or controllers to test interactions.  
 5. Add an **Audio Source** playing music or use a microphone input — objects will begin reacting to the beat.
