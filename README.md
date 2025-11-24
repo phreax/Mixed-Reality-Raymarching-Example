@@ -242,7 +242,7 @@ No restrictions on commercial use
 
 ### Note on Licensing Scope
 
-Only the files inside the `Assets/My Assets/`x directory are covered by the licenses described here.
+Only the files inside the `Assets/My Assets/` directory are covered by the licenses described here.
 All other files in the Unity project — including engine files, package contents, auto-generated metadata, and third-party assets — are not licensed by me and remain subject to their original licenses and terms of use.
 
 
